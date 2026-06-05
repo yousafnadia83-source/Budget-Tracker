@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroFinance // Premium Expense Tracker & Budget Planner</title>
+    
+    <!-- Branding Favicon (Embedded SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23818cf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 .38-3.44l-3-2.4a2 2 0 0 0-2.5 0l-3 2.4a2 2 0 0 0-.76 1.56V20'/%3E%3Cpath d='M4 20v-5a2 2 0 0 1 .38-1.16l3-4a2 2 0 0 1 3.24 0l3 4A2 2 0 0 1 14 15v5'/%3E%3Ccircle cx='12' cy='5' r='2'/%3E%3C/svg%3E">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ==========================================
+         Skeleton Loading Screen Overlay
+         ========================================== -->
+    <div id="loadingScreen" class="skeleton-overlay">
+        <!-- SVG Branding Logo -->
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 12px rgba(129, 140, 248, 0.4));">
+            <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"></path>
+            <path d="M3 10h18"></path>
+            <circle cx="16" cy="13.5" r="1.5" fill="#818cf8"></circle>
+            <path d="M7 15h3"></path>
+        </svg>
+        <h2 class="font-heading" style="font-size: 24px; letter-spacing: 2px; color: var(--text-primary);">AEROFINANCE</h2>
+        <div class="skeleton-spinner"></div>
+    </div>
+
+    <!-- ==========================================
+         Collapsible Sidebar Navigation
+         ========================================== -->
+    <nav class="sidebar glass-panel" id="appSidebar">
+        <!-- Sidebar Brand Header -->
+        <div class="brand-section">
+            <div class="brand-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"></path>
+                    <path d="M3 10h18"></path>
+                    <circle cx="16" cy="13.5" r="1.5" fill="currentColor"></circle>
+                </svg>
+            </div>
+            <span class="brand-name">AeroFinance</span>
+        </div>
+
+        <!-- Navigation Items -->
+        <ul class="nav-menu">
+            <li>
+                <a class="nav-item active" data-target="dashboard">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="income">
+                    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    <span>Income</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="expenses">
+                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    <span>Expenses</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="history">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>History</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="budget">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Budget Planner</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="savings">
+                    <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    <span>Savings Goals</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="analytics">
+                    <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    <span>Analytics</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="calendar">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Calendar</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="reports">
+                    <svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-item" data-target="settings">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Sidebar Collapse Toggle Button -->
+        <div class="sidebar-footer">
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="collapseArrow"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+                <span>Minimize Menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         Main Workspace Wrapper
+         ========================================== -->
+    <div class="main-wrapper">
+        <!-- Top App Bar (Navbar) -->
+        <header class="navbar glass-panel">
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuToggleBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                </button>
+                <h1 class="page-title" id="navbarPageTitle">Dashboard Overview</h1>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Currency shortcut badge -->
+                <div class="glass-panel" id="currencyBadge" style="padding: 6px 12px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <span id="activeCurrencyFlag">🇺🇸</span>
+                    <span id="activeCurrencyCode">USD</span>
+                </div>
+                
+                <!-- Theme Toggle Button -->
+                <button class="btn-icon-nav" id="themeToggleBtn" title="Toggle Theme">
+                    <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+                
+                <!-- Live DateTime widget -->
+                <div class="datetime-widget">
+                    <span class="date" id="liveDate">Thursday, Jun 4, 2026</span>
+                    <span class="time" id="liveTime">20:50:53 PM</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             PAGE VIEW: Dashboard (Default View)
+             ========================================== -->
+        <main id="view-dashboard" class="page-view active">
+            <!-- 1. General Metrics Summary Cards -->
+            <div class="dashboard-summary-grid">
+                <!-- Balance Metric Card -->
+                <div class="glass-card metric-card">
+                    <div class="metric-header">
+                        <span>NET BALANCE</span>
+                        <div class="metric-icon" style="background: var(--color-primary-light); color: var(--color-primary);">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="dashBalance">$0.00</div>
+                    <div class="metric-trend trend-neutral" id="dashBalanceTrend">
+                        <span>Health Rating:</span>
+                        <span id="healthLabel">Calculating...</span>
+                    </div>
+                </div>
+                <!-- Income Metric Card -->
+                <div class="glass-card metric-card">
+                    <div class="metric-header">
+                        <span>TOTAL INCOME</span>
+                        <div class="metric-icon" style="background: var(--color-success-light); color: var(--color-success);">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="dashIncome">$0.00</div>
+                    <div class="metric-trend trend-up">
+                        <span id="dashIncomeRate">0%</span><span> savings rate</span>
+                    </div>
+                </div>
+                <!-- Expense Metric Card -->
+                <div class="glass-card metric-card">
+                    <div class="metric-header">
+                        <span>TOTAL EXPENSES</span>
+                        <div class="metric-icon" style="background: var(--color-danger-light); color: var(--color-danger);">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="dashExpenses">$0.00</div>
+                    <div class="metric-trend trend-down" id="dashExpenseTrend">
+                        <span id="dashExpenseRatio">0%</span><span> of income spent</span>
+                    </div>
+                </div>
+                <!-- Monthly Budget Card -->
+                <div class="glass-card metric-card">
+                    <div class="metric-header">
+                        <span>MONTHLY BUDGET</span>
+                        <div class="metric-icon" style="background: var(--color-warning-light); color: var(--color-warning);">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="dashBudget">$0.00</div>
+                    <div class="metric-trend trend-neutral" id="dashBudgetUtil">
+                        <span id="dashBudgetUtilText">0% utilized</span>
+                    </div>
+                    <div class="metric-progress">
+                        <div class="metric-progress-fill" id="dashBudgetProgressBar" style="width: 0%; background: var(--color-primary);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Interactive KPI Rings & Insights Summary -->
+            <div class="indicator-grid">
+                <!-- Health Ring & Quick Summary Card -->
+                <div class="glass-card health-container">
+                    <div class="radial-progress-wrapper">
+                        <svg class="radial-progress-svg">
+                            <circle class="radial-circle-bg" cx="55" cy="55" r="45"></circle>
+                            <circle class="radial-circle-fill" id="healthProgressRing" cx="55" cy="55" r="45" stroke="var(--color-primary)"></circle>
+                        </svg>
+                        <div class="radial-value-label" id="healthVal">0</div>
+                    </div>
+                    <div class="health-info">
+                        <h4 style="font-size: 16px;">Financial Health</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Dynamic score based on monthly savings velocity and budget bounds.</p>
+                        <span class="health-status-badge" id="healthBadge" style="background: var(--color-primary-light); color: var(--color-primary);">Excellent</span>
+                    </div>
+                </div>
+
+                <!-- Live Period Tracker Card -->
+                <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                    <h4 style="font-size: 15px;">Short-term Spending Checks</h4>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Today</span>
+                        <strong id="dashSpendToday" style="font-size: 14px;">$0.00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px;">
+                        <span style="font-size: 12px; color: var(--text-muted);">This Week</span>
+                        <strong id="dashSpendWeek" style="font-size: 14px;">$0.00</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">This Month</span>
+                        <strong id="dashSpendMonth" style="font-size: 14px;">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Mini Charts grid -->
+            <div class="charts-section-grid">
+                <!-- Line Chart Panel -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Cash Flow Trend (Income vs Expenses)</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartCashFlowMini"></canvas>
+                    </div>
+                </div>
+                <!-- Pie Chart Panel -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Expense Spread</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartExpenseSpreadMini"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Split panel: Transactions & Smart Badges -->
+            <div class="split-section-grid">
+                <!-- Recent Transactions list -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="section-header-row">
+                        <h3 style="font-size: 16px;">Recent Transactions</h3>
+                        <a class="btn-secondary" style="padding: 6px 12px; font-size: 12px; height: auto;" data-target="history">View All</a>
+                    </div>
+                    <div class="transaction-list-container" id="dashRecentTransactions">
+                        <!-- Filled by JS -->
+                        <div style="text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 13px;">No recent transactions yet. Add your first transaction!</div>
+                    </div>
+                </div>
+
+                <!-- Achievements summary -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Unlocked Achievements</h3>
+                    <div class="achievements-grid" id="dashAchievementsGrid">
+                        <!-- Badger Cards -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Income Page
+             ========================================== -->
+        <main id="view-income" class="page-view">
+            <div class="filter-bar glass-panel" style="padding: 16px 20px;">
+                <div class="search-input-wrapper">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="form-input" id="searchIncome" placeholder="Search income descriptions...">
+                </div>
+                <div class="filter-options">
+                    <select class="form-select" id="filterIncomeCategory" style="padding: 8px 16px; min-width: 140px;">
+                        <option value="ALL">All Categories</option>
+                        <option value="Salary">Salary 💼</option>
+                        <option value="Freelancing">Freelancing 💻</option>
+                        <option value="Business">Business 📈</option>
+                        <option value="Investments">Investments 📊</option>
+                        <option value="Bonus">Bonus 💰</option>
+                        <option value="Gifts">Gifts 🎁</option>
+                        <option value="Rental Income">Rental Income 🏠</option>
+                        <option value="Other">Other 🌐</option>
+                    </select>
+                    <button class="btn-primary" style="padding: 10px 16px;" onclick="openAddTransactionModal('income')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Add Income</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Income grid/list -->
+            <div class="glass-card">
+                <div class="transaction-list-container" id="incomeList" style="max-height: none;">
+                    <!-- Managed by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Expenses Page
+             ========================================== -->
+        <main id="view-expenses" class="page-view">
+            <div class="filter-bar glass-panel" style="padding: 16px 20px;">
+                <div class="search-input-wrapper">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="form-input" id="searchExpenses" placeholder="Search expense descriptions...">
+                </div>
+                <div class="filter-options">
+                    <select class="form-select" id="filterExpenseCategory" style="padding: 8px 16px; min-width: 140px;">
+                        <option value="ALL">All Categories</option>
+                        <option value="Food">Food 🍔</option>
+                        <option value="Transport">Transport 🚗</option>
+                        <option value="Shopping">Shopping 🛍️</option>
+                        <option value="Entertainment">Entertainment 🎬</option>
+                        <option value="Health">Health 🏥</option>
+                        <option value="Education">Education 📚</option>
+                        <option value="Bills">Bills 💡</option>
+                        <option value="Travel">Travel ✈️</option>
+                        <option value="Rent">Rent 🏠</option>
+                        <option value="Groceries">Groceries 🛒</option>
+                        <option value="Mobile">Mobile 📱</option>
+                        <option value="Internet">Internet 🌐</option>
+                        <option value="Other">Other ⚙️</option>
+                    </select>
+                    <button class="btn-primary" style="padding: 10px 16px;" onclick="openAddTransactionModal('expense')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Add Expense</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expense list -->
+            <div class="glass-card">
+                <div class="transaction-list-container" id="expenseList" style="max-height: none;">
+                    <!-- Managed by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: History Module Page
+             ========================================== -->
+        <main id="view-history" class="page-view">
+            <!-- Full Range & Logic Filtering Bar -->
+            <div class="glass-panel" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+                <div class="filter-bar">
+                    <div class="search-input-wrapper">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" class="form-input" id="historySearch" placeholder="Search description, category, amount...">
+                    </div>
+                    
+                    <div class="filter-options">
+                        <select class="form-select" id="historySort" style="padding: 8px 16px; min-width: 140px;">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="amount-desc">Amount: High-Low</option>
+                            <option value="amount-asc">Amount: Low-High</option>
+                        </select>
+                        <select class="form-select" id="historyType" style="padding: 8px 16px; min-width: 120px;">
+                            <option value="ALL">All Types</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expense Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-bar" style="border-top: 1px solid var(--panel-border); padding-top: 16px;">
+                    <!-- Presets -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="historyPresets">
+                        <button class="btn-secondary active" style="padding: 6px 12px; font-size: 12px;" data-preset="ALL">All Time</option>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="TODAY">Today</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="YESTERDAY">Yesterday</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="LAST7">Last 7 Days</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="THISWEEK">This Week</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="THISMONTH">This Month</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="LASTMONTH">Last Month</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="THISYEAR">This Year</button>
+                        <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" data-preset="CUSTOM">Custom Range</button>
+                    </div>
+                    
+                    <!-- Custom dates wrapper -->
+                    <div id="historyCustomDates" style="display: none; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <input type="date" class="form-input" id="historyStartDate" style="padding: 6px 12px; max-width: 140px; font-size: 12px;">
+                        <span style="font-size: 12px; color: var(--text-muted);">to</span>
+                        <input type="date" class="form-input" id="historyEndDate" style="padding: 6px 12px; max-width: 140px; font-size: 12px;">
+                        <button class="btn-primary" id="btnApplyCustomDates" style="padding: 6px 12px; font-size: 12px;">Apply</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Grid Container -->
+            <div class="glass-card">
+                <div class="transaction-list-container" id="historyList" style="max-height: none;">
+                    <!-- Filled dynamically -->
+                </div>
+                
+                <!-- Pagination controls -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--panel-border);">
+                    <button class="btn-secondary" id="historyPrevPage" style="padding: 6px 12px; font-size: 12px;">Previous</button>
+                    <span id="historyPageNum" style="font-size: 13px; color: var(--text-muted);">Page 1 of 1</span>
+                    <button class="btn-secondary" id="historyNextPage" style="padding: 6px 12px; font-size: 12px;">Next</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Budget Planner
+             ========================================== -->
+        <main id="view-budget" class="page-view">
+            <!-- Overspending Alert Banner -->
+            <div class="glass-panel" id="budgetAlertBanner" style="padding: 16px 20px; border-color: var(--color-danger); background: var(--color-danger-light); display: none; gap: 12px; align-items: center;">
+                <span style="font-size: 24px;">⚠️</span>
+                <div>
+                    <h4 style="font-size: 14px; font-weight: 700; color: var(--color-danger);">Budget Overspend Warning!</h4>
+                    <p style="font-size: 12px; color: var(--text-secondary);" id="budgetAlertMessage">You have exceeded your budgeted amount in one or more categories.</p>
+                </div>
+            </div>
+
+            <div class="charts-section-grid">
+                <!-- Configure budget card -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                    <h3 style="font-size: 18px;">Target Budget Allocation</h3>
+                    
+                    <form id="formBudgetLimit" style="display: flex; flex-direction: column; gap: 16px;">
+                        <div class="form-group">
+                            <label class="form-label" for="budgetMonthly">Global Monthly Budget</label>
+                            <input type="number" class="form-input" id="budgetMonthly" placeholder="Enter amount" min="0" step="any">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="budgetWeekly">Global Weekly Budget</label>
+                            <input type="number" class="form-input" id="budgetWeekly" placeholder="Enter amount" min="0" step="any">
+                        </div>
+                        <button type="submit" class="btn-primary">Save Core Budgets</button>
+                    </form>
+
+                    <div style="border-top: 1px solid var(--panel-border); padding-top: 16px; margin-top: 8px;">
+                        <h4 style="font-size: 14px; margin-bottom: 12px;">Category-Specific Monthly Limits</h4>
+                        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                            <select class="form-select" id="budgetCategorySelect" style="padding: 8px 12px;">
+                                <option value="Food">Food 🍔</option>
+                                <option value="Transport">Transport 🚗</option>
+                                <option value="Shopping">Shopping 🛍️</option>
+                                <option value="Entertainment">Entertainment 🎬</option>
+                                <option value="Health">Health 🏥</option>
+                                <option value="Education">Education 📚</option>
+                                <option value="Bills">Bills 💡</option>
+                                <option value="Travel">Travel ✈️</option>
+                                <option value="Rent">Rent 🏠</option>
+                                <option value="Groceries">Groceries 🛒</option>
+                                <option value="Mobile">Mobile 📱</option>
+                                <option value="Internet">Internet 🌐</option>
+                                <option value="Other">Other ⚙️</option>
+                            </select>
+                            <input type="number" class="form-input" id="budgetCategoryAmount" placeholder="Amount" min="0" style="padding: 8px 12px;">
+                            <button class="btn-secondary" id="btnSaveCategoryBudget" type="button" style="padding: 8px 12px;">Save</button>
+                        </div>
+                        
+                        <!-- List of category limits -->
+                        <div id="categoryBudgetLimitsList" style="display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestions / Insights -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                    <h3 style="font-size: 18px;">Smart Suggestions</h3>
+                    <div class="budget-suggestions" id="budgetSuggestionsList">
+                        <!-- JS builds this -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories progress breakdown lists -->
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                <h3 style="font-size: 18px;">Ongoing Budget Trackers</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px;" id="budgetProgressList">
+                    <!-- Progress list elements dynamically updated -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Savings Goals
+             ========================================== -->
+        <main id="view-savings" class="page-view">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 18px;">Goal Tracking</h3>
+                <button class="btn-primary" onclick="openAddGoalModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Create Savings Goal</span>
+                </button>
+            </div>
+
+            <div class="savings-goals-grid" id="savingsGoalsGrid">
+                <!-- Managed by JS -->
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Calendar View
+             ========================================== -->
+        <main id="view-calendar" class="page-view">
+            <div class="charts-section-grid" style="grid-template-columns: 1.5fr 1fr; gap: 24px;">
+                <!-- Monthly Calendar Container -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 id="calendarMonthYear" style="font-size: 18px;">June 2026</h3>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-secondary" id="btnPrevMonth" style="padding: 6px 12px; font-size: 14px; height: auto;">&larr;</button>
+                            <button class="btn-secondary" id="btnNextMonth" style="padding: 6px 12px; font-size: 14px; height: auto;">&rarr;</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Calendar Grid -->
+                    <div class="calendar-grid">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mon</div>
+                        <div class="calendar-day-header">Tue</div>
+                        <div class="calendar-day-header">Wed</div>
+                        <div class="calendar-day-header">Thu</div>
+                        <div class="calendar-day-header">Fri</div>
+                        <div class="calendar-day-header">Sat</div>
+                        <!-- Days populated dynamically by JS -->
+                        <div id="calendarDaysContainer" style="display: contents;"></div>
+                    </div>
+                </div>
+
+                <!-- Selected Day Transactions list -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                    <h3 style="font-size: 18px;" id="selectedDateTitle">Transactions for Today</h3>
+                    <div class="transaction-list-container" id="calendarDayTxList" style="max-height: 380px;">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Analytics
+             ========================================== -->
+        <main id="view-analytics" class="page-view">
+            <div class="charts-section-grid">
+                <!-- Savings Growth Chart (Dotted Area Chart) -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Cumulative Net Savings Over Time</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartSavingsGrowth"></canvas>
+                    </div>
+                </div>
+                <!-- Budget Usage doughnut -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Budget Usage Rate</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartBudgetUsageRate"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section-grid">
+                <!-- Category wise Pie Chart -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Detailed Expense Breakdown</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartExpenseSpreadDetailed"></canvas>
+                    </div>
+                </div>
+                <!-- Income vs Expense comparative bars -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+                    <h3 style="font-size: 16px;">Monthly Flow Compare</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="chartMonthlyFlowCompare"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Reports Page
+             ========================================== -->
+        <main id="view-reports" class="page-view">
+            <div class="glass-panel" style="padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <label class="form-label" style="margin-bottom: 0;">Period Selection:</label>
+                    <select class="form-select" id="reportPeriodSelect" style="padding: 8px 16px; min-width: 160px;">
+                        <option value="daily">Daily Report (Today)</option>
+                        <option value="weekly">Weekly Report (Last 7 Days)</option>
+                        <option value="monthly" selected>Monthly Report (This Month)</option>
+                        <option value="yearly">Yearly Report (This Year)</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-secondary" id="btnExportReportCSV">Export CSV</button>
+                    <button class="btn-primary" id="btnExportReportPDF">Print / Export PDF</button>
+                </div>
+            </div>
+
+            <!-- Report Card Output -->
+            <div class="glass-card" id="printReportContainer" style="display: flex; flex-direction: column; gap: 24px; padding: 40px;">
+                <!-- Header -->
+                <div style="display: flex; justify-content: space-between; border-bottom: 2px solid var(--panel-border); padding-bottom: 16px;">
+                    <div>
+                        <h2 style="font-size: 24px; font-weight: 800; color: var(--color-primary);" id="reportHeaderTitle">MONTHLY PERFORMANCE REPORT</h2>
+                        <p style="font-size: 12px; color: var(--text-muted);" id="reportHeaderMeta">Generated: Jun 4, 2026</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <h3 style="font-size: 18px; font-weight: 700;">AeroFinance</h3>
+                        <p style="font-size: 11px; color: var(--text-muted);">Self-Hosted Financial Archive</p>
+                    </div>
+                </div>
+
+                <!-- Snapshot Cards -->
+                <div class="dashboard-summary-grid">
+                    <div class="glass-panel" style="padding: 16px; text-align: center;">
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Aggregated Receipts</span>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--color-success);" id="reportIncomeAmt">$0.00</h3>
+                    </div>
+                    <div class="glass-panel" style="padding: 16px; text-align: center;">
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Aggregated Debits</span>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--color-danger);" id="reportExpenseAmt">$0.00</h3>
+                    </div>
+                    <div class="glass-panel" style="padding: 16px; text-align: center;">
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Net Flow</span>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-top: 6px;" id="reportSavingsAmt">$0.00</h3>
+                    </div>
+                    <div class="glass-panel" style="padding: 16px; text-align: center;">
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Saves Percentage</span>
+                        <h3 style="font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--color-info);" id="reportSavingsRate">0%</h3>
+                    </div>
+                </div>
+
+                <div class="charts-section-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <h4 style="font-size: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--panel-border); padding-bottom: 6px;">Top Category Outlays</h4>
+                        <div id="reportTopOutlays" style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--panel-border); padding-bottom: 6px;">Budget Efficiency & Utilization</h4>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                                <span>Core Budget Bound</span>
+                                <strong id="reportBudgetValue">$0.00</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                                <span>Used Limit Percent</span>
+                                <strong id="reportBudgetUsageRateVal">0%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                                <span>Overbudget Count</span>
+                                <strong id="reportOverbudgetCatCount" style="color: var(--color-danger);">0 Categories</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                                <span>Health Score Level</span>
+                                <strong id="reportHealthScoreVal">100/100</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction Log Table -->
+                <div>
+                    <h4 style="font-size: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--panel-border); padding-bottom: 6px;">Journal Ledger Log</h4>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;" id="reportTable">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--panel-border);">
+                                <th style="padding: 8px 4px; color: var(--text-muted);">DATE</th>
+                                <th style="padding: 8px 4px; color: var(--text-muted);">TYPE</th>
+                                <th style="padding: 8px 4px; color: var(--text-muted);">CATEGORY</th>
+                                <th style="padding: 8px 4px; color: var(--text-muted);">DESCRIPTION</th>
+                                <th style="padding: 8px 4px; text-align: right; color: var(--text-muted);">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <!-- Filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             PAGE VIEW: Settings Page
+             ========================================== -->
+        <main id="view-settings" class="page-view">
+            <div class="glass-card">
+                <h3 style="font-size: 18px; margin-bottom: 24px;">Global System Parameters</h3>
+                
+                <div class="settings-list">
+                    <!-- Toggle Dark Mode -->
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <span class="settings-title">Visual High-Contrast Dark Mode</span>
+                            <span class="settings-desc">Toggles browser light and dark variables.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="settingsThemeToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Select Currency -->
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <span class="settings-title">Primary Ledger Currency</span>
+                            <span class="settings-desc">Defines auto currency formats for all numeric indicators.</span>
+                        </div>
+                        <!-- Searchable Currency Selection Dropdown -->
+                        <div style="position: relative; width: 220px;">
+                            <button class="form-input" id="settingsCurrencyBtn" type="button" style="text-align: left; display: flex; justify-content: space-between; align-items: center;">
+                                <span id="settingsCurrencyLabel">🇺🇸 USD ($)</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <!-- Dropdown searchable list -->
+                            <div class="glass-panel" id="currencyDropdownList" style="display: none; position: absolute; top: calc(100% + 4px); right: 0; width: 260px; max-height: 250px; overflow-y: auto; z-index: 50; padding: 8px; flex-direction: column; gap: 6px;">
+                                <input type="text" class="form-input" id="currencySearchInput" placeholder="Search currency..." style="padding: 6px 12px; font-size: 12px; margin-bottom: 4px;">
+                                <div id="currencyListContainer" style="display: flex; flex-direction: column; gap: 2px;">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backup Data -->
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <span class="settings-title">Secure Backup Database JSON</span>
+                            <span class="settings-desc">Saves all local listings to a local text file.</span>
+                        </div>
+                        <button class="btn-secondary" id="btnExportDataJSON">Download Backup JSON</button>
+                    </div>
+
+                    <!-- Restore Data -->
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <span class="settings-title">Restore Ledger Database</span>
+                            <span class="settings-desc">Overwrites existing local memory with a backup file.</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <input type="file" id="importFile" style="display: none;" accept=".json">
+                            <button class="btn-secondary" id="btnTriggerImport">Import JSON File</button>
+                        </div>
+                    </div>
+
+                    <!-- Reset App -->
+                    <div class="settings-row" style="border-bottom: none;">
+                        <div class="settings-info">
+                            <span class="settings-title" style="color: var(--color-danger);">Factory Wipe Storage</span>
+                            <span class="settings-desc">Completely removes all local databases and resets properties.</span>
+                        </div>
+                        <button class="btn-secondary" id="btnResetApp" style="border-color: var(--color-danger); color: var(--color-danger);">Reset System State</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================
+         Floating Action Button Quick Menu
+         ========================================== -->
+    <div class="fab-container">
+        <button class="fab-main" onclick="openAddTransactionModal()" title="Add Transaction">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         Toast Notifications Overlay
+         ========================================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==========================================
+         MODALS DIALOG MODULES
+         ========================================== -->
+    
+    <!-- 1. Add / Edit Transaction Modal -->
+    <div class="modal-overlay" id="modalTransaction">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modalTxTitle">Record Transaction</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalTransaction')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <form id="formTransaction">
+                <input type="hidden" id="txId">
+                
+                <!-- Income/Expense selection toggler buttons -->
+                <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                    <button type="button" class="btn-primary" id="btnSelectExpense" style="flex: 1; opacity: 1;" onclick="setTxModalType('expense')">Expense</button>
+                    <button type="button" class="btn-secondary" id="btnSelectIncome" style="flex: 1; opacity: 0.6;" onclick="setTxModalType('income')">Income</button>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="txAmount">Amount</label>
+                        <input type="number" class="form-input" id="txAmount" required min="0.01" step="any" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="txCategory">Category</label>
+                        <select class="form-select" id="txCategory" required>
+                            <!-- Populated in JS based on type -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="txDescription">Description / Vendor</label>
+                    <input type="text" class="form-input" id="txDescription" required placeholder="e.g. Weekly Groceries">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="txDate">Date</label>
+                        <input type="date" class="form-input" id="txDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="txTime">Time</label>
+                        <input type="time" class="form-input" id="txTime" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modalTransaction')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Journal Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add / Edit Savings Goal Modal -->
+    <div class="modal-overlay" id="modalGoal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modalGoalTitle">New Savings Goal</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalGoal')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <form id="formGoal">
+                <input type="hidden" id="goalId">
+                <div class="form-group">
+                    <label class="form-label" for="goalName">Goal Name</label>
+                    <input type="text" class="form-input" id="goalName" required placeholder="e.g., Vacation fund, New Macbook Pro">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="goalTarget">Target Amount</label>
+                        <input type="number" class="form-input" id="goalTarget" required min="0.01" step="any" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="goalCurrent">Current Savings Initial</label>
+                        <input type="number" class="form-input" id="goalCurrent" required min="0" step="any" value="0" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="goalDeadline">Target Deadline Date</label>
+                    <input type="date" class="form-input" id="goalDeadline" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modalGoal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Transaction Details / Breakdown Modal -->
+    <div class="modal-overlay" id="modalTxDetail">
+        <div class="modal-content glass-panel" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3>Transaction Details</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalTxDetail')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Value Header -->
+                <div style="text-align: center; padding: 24px 0; border-radius: var(--border-radius-md); background: rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 8px;">
+                    <span id="detailCategoryIcon" style="font-size: 48px;">🍔</span>
+                    <h2 style="font-size: 28px; font-weight: 800; font-family: 'Outfit';" id="detailAmount">$0.00</h2>
+                    <span class="health-status-badge" id="detailTypeBadge" style="align-self: center;">Expense</span>
+                </div>
+
+                <!-- Meta Details -->
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px;">
+                        <span style="font-size: 13px; color: var(--text-muted);">Description</span>
+                        <strong style="font-size: 13px;" id="detailDesc">Weekly Market</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px;">
+                        <span style="font-size: 13px; color: var(--text-muted);">Category</span>
+                        <strong style="font-size: 13px;" id="detailCategory">Food</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--panel-border); padding-bottom: 8px;">
+                        <span style="font-size: 13px; color: var(--text-muted);">Date & Time</span>
+                        <strong style="font-size: 13px;" id="detailDateTime">Jun 4, 2026 - 20:50 PM</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: var(--text-muted);">Transaction ID</span>
+                        <strong style="font-size: 11px; font-family: monospace; color: var(--text-muted);" id="detailUuid">uuid-string-here</strong>
+                    </div>
+                </div>
+
+                <!-- Footer Operations -->
+                <div style="display: flex; gap: 12px; margin-top: 12px;">
+                    <button class="btn-secondary" id="btnEditDetailTx" style="flex: 1;">Edit Entry</button>
+                    <button class="btn-secondary" id="btnDeleteDetailTx" style="flex: 1; border-color: var(--color-danger); color: var(--color-danger);">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application -->
+    <script src="script.js"></script>
+</body>
+</html>
